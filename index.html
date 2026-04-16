@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  color: #fff;
+}
+
+.screen {
+  display: none;
+  padding: 40px;
+  animation: fade 1s;
+}
+
+.active { display: block; }
+
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  background: #ff1e4d;
+}
+
+img {
+  width: 200px;
+  margin: 10px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.cute {
+  width: 130px;
+}
+
+h1, h2, h3 {
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="song.mpeg">
+</audio>
+
+<!-- PASSWORD -->
+<div id="screen1" class="screen active">
+  <h2>🔐 Enter Password 💕</h2>
+
+  <img class="cute" src="https://media.tenor.com/Xd9R9X4b6P0AAAAC/cute-bear.gif">
+
+  <br><br>
+
+  <input 
+    type="password" 
+    id="pass" 
+    placeholder="Enter Secret 💖"
+    style="padding:10px; border-radius:10px; border:none;"
+  >
+
+  <br><br>
+
+  <p style="font-size:14px;">Hint: Kiku is the best 💘</p>
+
+  <button onclick="checkPass()">Unlock 🎁</button>
+
+  <p id="error"></p>
+</div>
+
+<!-- CAKE -->
+<div id="screen2" class="screen">
+  <h1>🎂 Happy Birthday 🎂</h1>
+  <img src="https://media.tenor.com/4d3H0F9g7VYAAAAC/cute-cake.gif">
+  <h3>Make a wish 💫</h3>
+  <button onclick="blowCandle()">Blow Candle 🕯️</button>
+</div>
+
+<!-- MESSAGE -->
+<div id="screen3" class="screen">
+  <h1>💖 Happy Birthday 💖</h1>
+  <img class="cute" src="https://media.tenor.com/fxS8Z8sL6QAAAAAC/love-couple.gif">
+  <p>You make my world brighter ✨💫</p>
+  <button onclick="show('screen4')">Open Gifts 🎁</button>
+</div>
+
+<!-- GIFTS -->
+<div id="screen4" class="screen">
+  <h2>🎁 Choose Your Gift</h2>
+  <img class="cute" src="https://media.tenor.com/6rQ9b3zF5sMAAAAC/cute-pig.gif">
+  <br>
+  <button onclick="show('gift1')">📸 Memories</button>
+  <button onclick="show('gift2')">💌 Letter</button>
+  <button onclick="show('gift3')">🧸 Surprise</button>
+</div>
+
+<!-- GIFT 1 (YOUR IMAGES) -->
+<div id="gift1" class="screen">
+  <h2>📸 Our Memories</h2>
+  <img src="https://i.imgur.com/57yzIHg.jpeg">
+  <img src="https://i.imgur.com/waevSUB.jpeg">
+  <img src="https://i.imgur.com/PsPPSEB.jpeg">
+  <br>
+  <img class="cute" src="https://media.tenor.com/jU9z6m2g8xkAAAAC/cute-love.gif">
+</div>
+
+<!-- GIFT 2 -->
+<div id="gift2" class="screen">
+  <h2>💌 A Letter</h2>
+  <img class="cute" src="https://media.tenor.com/1Xg8vM8Yj8AAAAAC/love-letter.gif">
+  <p>
+    Happy Birthday ❤️ <br><br>
+    You are truly special to me 💕 <br>
+    I hope this day brings you endless happiness ✨ <br>
+    Keep smiling always 😊
+  </p>
+</div>
+
+<!-- GIFT 3 -->
+<div id="gift3" class="screen">
+  <h2>🧸 Cute Surprise</h2>
+  <img src="https://media.tenor.com/Vp2d7zj9gXcAAAAC/cute-bear-love.gif">
+  <img src="https://media.tenor.com/0AVbKGY_MxMAAAAC/cute-penguin.gif">
+  <img src="https://media.tenor.com/5x6oK6vJxU0AAAAC/couple-love.gif">
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function checkPass() {
+  let p = document.getElementById('pass').value;
+  if (p === "klishaisthebest") {
+    document.getElementById("music").play();
+    show('screen2');
+  } else {
+    alert("Wrong Password 😜");
+  }
+}
+
+function blowCandle() {
+  alert("Wish granted 💖");
+  show('screen3');
+}
+</script>
+
+</body>
+</html>
